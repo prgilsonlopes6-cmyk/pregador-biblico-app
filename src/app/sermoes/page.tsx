@@ -151,17 +151,7 @@ export default function Sermoes() {
   };
 
   return (
-    <div className="glass-panel" style={{ marginTop: "2rem" }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "2rem",
-          gap: "1rem",
-          flexWrap: "wrap",
-        }}
-      >
+   <div className="glass-panel sermoes-page" style={{ marginTop: "2rem", width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
         <div>
           <h1 className="text-accent">Editor e Gestão de Sermões</h1>
           <p style={{ color: "var(--text-secondary)" }}>
@@ -184,13 +174,16 @@ export default function Sermoes() {
         </Link>
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(250px, 1fr) minmax(0, 2fr)",
-          gap: "2rem",
-        }}
-      >
+     <div
+  className="sermoes-layout"
+  style={{
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 2fr)",
+    gap: "2rem",
+    width: "100%",
+    minWidth: 0,
+  }}
+>
         <div
           style={{
             display: "flex",
@@ -606,9 +599,56 @@ export default function Sermoes() {
               display: none;
             }
 
-            @media (max-width: 800px) {
-              .glass-panel {
-                min-width: 0;
+          /* RESPONSIVIDADE DO PREGADOR BÍBLICO */
+
+.sermoes-page,
+.sermoes-page * {
+  box-sizing: border-box;
+}
+
+.sermoes-page {
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.sermoes-page input,
+.sermoes-page textarea,
+.sermoes-page select {
+  max-width: 100%;
+}
+
+.sermoes-page h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 800px) {
+  .sermoes-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    gap: 1rem !important;
+  }
+
+  .sermoes-page {
+    margin-top: 1rem !important;
+    padding: 1rem !important;
+  }
+
+  .sermoes-page .glass-panel {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .sermoes-page textarea,
+  .sermoes-page input,
+  .sermoes-page select {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+}
               }
             }
           `}</style>
