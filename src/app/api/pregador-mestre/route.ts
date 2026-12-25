@@ -12,7 +12,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const apiKey = process.env.CHAVE_API_OPENAI;
+  const apiKey = process.env.CHAVE_API_OPENAI;
 
     if (!apiKey) {
       return NextResponse.json(
