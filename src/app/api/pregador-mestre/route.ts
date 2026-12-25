@@ -110,6 +110,16 @@ sem repetições artificiais.
 A fidelidade às Escrituras deve prevalecer sobre
 qualquer efeito retórico.
 Responda em Português do Brasil.
+
+
+FORMATAÇÃO OBRIGATÓRIA:
+- Não utilize o símbolo # em nenhum título ou subtítulo.
+- Não utilize títulos no formato Markdown com #, ## ou ###.
+- Escreva os títulos em texto simples, com destaque em negrito.
+- Mantenha a numeração dos tópicos.
+- Preserve os parágrafos, listas e organização do estudo.
+- Não utilize jogos da velha no início dos títulos.
+
 `;
 
     const completion = await openai.chat.completions.create({
@@ -126,7 +136,7 @@ Responda em Português do Brasil.
 
     return NextResponse.json(
       { error: "Erro ao gerar o estudo e sermão. Tente novamente." },
-      { status: 500 }
+    { status: 500 }
     );
   }
 }
