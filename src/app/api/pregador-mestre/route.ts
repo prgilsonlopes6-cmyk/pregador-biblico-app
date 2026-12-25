@@ -1,0 +1,1 @@
+pregador-mestre/route.ts
