@@ -17,7 +17,7 @@ export default function Sermoes() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
 
-  const [isGenerating, setIsGenerating] = useState(false);
+  
 
   // Estados do Pregador Mestre
   const [masterTopic, setMasterTopic] = useState("");
@@ -95,39 +95,7 @@ export default function Sermoes() {
     window.print();
   };
 
-  // Gerador original: permanece funcionando pela API existente
-  const handleGenerate = async () => {
-    const topic = prompt(
-      "Sobre qual tema ou texto bíblico você deseja gerar o esboço?"
-    );
-
-    if (!topic) return;
-
-    setIsGenerating(true);
-
-    try {
-      const res = await fetch("/api/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topic }),
-      });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        setId(null);
-        setTitle(topic);
-        setContent(data.text);
-      } else {
-        alert(data.error || "Erro ao gerar sermão.");
-      }
-    } catch {
-      alert("Erro de conexão ao gerar sermão.");
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
+ 
   // Novo gerador: Pregador Mestre
   const handleMasterGenerate = async () => {
     if (!masterTopic.trim()) {
@@ -324,20 +292,6 @@ export default function Sermoes() {
               ⚡ Ferramentas de IA
             </h4>
 
-            {/* Gerador original */}
-            <button
-              onClick={handleGenerate}
-              disabled={isGenerating || isMasterGenerating}
-              className="btn-primary"
-              style={{
-                width: "100%",
-                background: "linear-gradient(135deg, #2563eb, #111)",
-                marginBottom: "1.5rem",
-              }}
-            >
-              {isGenerating ? "Gerando Esboço..." : "Gerar Esboço com IA"}
-            </button>
-
             {/* Novo Pregador Mestre */}
             <div
               style={{
@@ -454,7 +408,7 @@ export default function Sermoes() {
 
               <button
                 onClick={handleMasterGenerate}
-                disabled={isMasterGenerating || isGenerating}
+              disabled={isMasterGenerating}
                 className="btn-primary"
                 style={{
                   width: "100%",
