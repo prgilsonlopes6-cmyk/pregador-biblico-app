@@ -643,34 +643,66 @@ export default function Sermoes() {
             }
 
             @media (max-width: 800px) {
+              /* Usa quase toda a largura física da tela, mesmo dentro de um
+                 contêiner global com largura máxima. */
               .sermoes-page {
-                width: 100%;
-                margin-top: 1rem !important;
-                padding: 1rem !important;
+                position: relative;
+                left: 50%;
+                transform: translateX(-50%);
+                width: calc(100vw - 24px) !important;
+                max-width: calc(100vw - 24px) !important;
+                min-width: 0 !important;
+                margin: 1rem 0 0 !important;
+                padding: 12px !important;
+                overflow-x: hidden;
               }
 
               .sermoes-layout {
+                display: grid !important;
                 grid-template-columns: minmax(0, 1fr) !important;
-                width: 100%;
-                gap: 1rem !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 12px !important;
               }
 
               .sermoes-page .glass-panel {
-                width: 100%;
-                max-width: 100%;
-                min-width: 0;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
               }
 
+              /* Evita que estilos globais deixem os campos estreitos ou
+                 centralizados com largura limitada. */
+              .sermoes-page .input-field,
               .sermoes-page input,
               .sermoes-page textarea,
               .sermoes-page select {
-                width: 100%;
-                min-width: 0;
-                font-size: 16px;
+                display: block;
+                width: 100% !important;
+                max-width: none !important;
+                min-width: 0 !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                font-size: 16px !important;
               }
 
               .sermoes-page textarea {
                 overflow-wrap: break-word;
+              }
+
+              /* Botões distribuídos em linha quando houver espaço e
+                 quebrando para outra linha sem ficarem presos à direita. */
+              .sermoes-page .glass-panel > div[style*="justify-content: flex-end"] {
+                justify-content: stretch !important;
+                gap: 8px !important;
+              }
+
+              .sermoes-page .glass-panel > div[style*="justify-content: flex-end"] button {
+                flex: 1 1 110px;
+                min-width: 0;
+                padding: 12px 10px !important;
               }
             }
           `}</style>
